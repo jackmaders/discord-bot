@@ -1,0 +1,29 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "scripts/register-commands.ts",
+    "tests/vitest/setup/*.ts",
+    "tests/vitest/fixtures/**/*.ts",
+    "src/**/__tests__/**/*.ts"
+  ],
+  "ignoreExportsUsedInFile": {
+    "interface": true,
+    "type": true
+  },
+  "project": ["src/**/*.ts", "scripts/**/*.ts", "tests/**/*.ts"],
+  "rules": {
+    "binaries": "error",
+    "catalog": "error",
+    "dependencies": "off",
+    "devDependencies": "off",
+    "duplicates": "error",
+    "enumMembers": "error",
+    "exports": "error",
+    "files": "error",
+    "nsExports": "error",
+    "nsTypes": "error",
+    "types": "error",
+    "unlisted": "error",
+    "unresolved": "error"
+  }
+}

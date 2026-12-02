@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Build & Wrangler
+.wrangler/
+dist/
+.dev.vars
+
+# Coverage & Test
+coverage/
+
+# OS & Editor
+.DS_Store
+*.tsbuildinfo

@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": ["node"]
+  },
+  "exclude": ["src/**/__tests__/**"],
+  "extends": "./tsconfig.json",
+  "include": ["src/**/*.ts", "scripts/**/*.ts", "worker-configuration.d.ts"]
+}

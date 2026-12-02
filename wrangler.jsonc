@@ -1,0 +1,61 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "compatibility_date": "2025-12-04",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_name": "discord-bot-dev",
+      "migrations_dir": "./drizzle",
+      "migrations_pattern": "drizzle/*/migration.sql"
+    }
+  ],
+  "env": {
+    "preview": {
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_id": "00000000-0000-0000-0000-000000000001",
+          "database_name": "discord-bot-preview",
+          "migrations_dir": "./drizzle",
+          "migrations_pattern": "drizzle/*/migration.sql"
+        }
+      ],
+      "vars": {
+        "DISCORD_APPLICATION_ID": "000000000000000000",
+        "DISCORD_PUBLIC_KEY": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "production": {
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_id": "00000000-0000-0000-0000-000000000002",
+          "database_name": "discord-bot-production",
+          "migrations_dir": "./drizzle",
+          "migrations_pattern": "drizzle/*/migration.sql"
+        }
+      ],
+      "vars": {
+        "DISCORD_APPLICATION_ID": "000000000000000000",
+        "DISCORD_PUBLIC_KEY": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    }
+  },
+  "main": "src/index.ts",
+  "name": "discord-bot-app",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "secrets": {
+    "required": ["DISCORD_BOT_TOKEN"]
+  },
+  "vars": {
+    "DISCORD_APPLICATION_ID": "000000000000000000",
+    "DISCORD_PUBLIC_KEY": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

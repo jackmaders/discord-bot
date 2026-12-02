@@ -1,0 +1,42 @@
+{
+  "name": "discord-bot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cf:generate": "wrangler types",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "wrangler d1 migrations apply DB",
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "lint:exports": "knip",
+    "prepare": "vp config",
+    "register-commands": "vpx ./scripts/register-commands.ts"
+  },
+  "dependencies": {
+    "discord-api-types": "^0.38.41",
+    "discord-hono": "^0.19.1",
+    "drizzle-orm": "^1.0.0-rc.4",
+    "hono": "^4.12.7",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.4.4",
+    "@commitlint/cli": "^20.4.3",
+    "@types/node": "^22.10.2",
+    "@vitest/coverage-v8": "catalog:",
+    "drizzle-kit": "^1.0.0-rc.4",
+    "knip": "^6.43.0",
+    "typescript": "^6.0.2",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:",
+    "wrangler": "^4.70.0"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.14.0",
+      "onFail": "download"
+    }
+  }
+}
